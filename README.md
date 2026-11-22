@@ -1,41 +1,23 @@
 # hamzahassanain.github.io
 
-Personal site & online résumé of **Hamza Hassanain**: Software Engineer @ Repovive (YC F'26),
-AWS Certified Solutions Architect – Associate, 3× ACPC Finalist.
+Personal site of Hamza Hassanain: Software Engineer at Repovive (YC F'26), AWS Certified Solutions Architect - Associate, 3x ICPC ACPC Finalist.
 
-Live at **https://hamzahassanain.github.io/**
+Live at https://hamzahassanain.github.io/
 
-## Stack
+## Structure
 
-Plain HTML/CSS/JS with no build step, so GitHub Pages serves it as-is.
+Plain HTML, CSS, and JS with no build step so GitHub Pages serves it directly.
 
-```
-index.html                 all content (experience, OSS, projects, CP, volunteering, education, writing, skills)
-assets/css/style.css       styles: light/dark tokens, responsive layout, print-to-résumé styles
-assets/js/main.js          theme toggle, repo browser, live GitHub / Codeforces / dev.to data
-assets/data/repos.js       snapshot of public repos (fallback when the GitHub API is unreachable)
-scripts/update-repos.sh    regenerates repos.js from the GitHub API
-.github/workflows/         weekly job that refreshes repos.js
+```text
+index.html             page content (work, open source, projects, CP, writing, background)
+assets/css/style.css   light/dark tokens, layout, and print styles
+assets/js/main.js      theme toggle, live GitHub star counts, Codeforces ratings, dev.to posts
 ```
 
-## Live data
-
-At page load, `main.js` refreshes the data below. If a request fails, the page falls back to the static values in the HTML.
-
-- **Repos, stars, followers:** GitHub REST API (unauthenticated)
-- **Codeforces ratings:** `codeforces.com/api/user.info`
-- **Articles:** `dev.to/api/articles`
-
-The CV button links straight to the PDF in
-[hamza-hassanain-cv](https://github.com/HamzaHassanain/hamza-hassanain-cv), so it always serves the latest version.
+If any live API request fails, the page renders the static fallback values baked into `index.html`.
 
 ## Local preview
 
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000
 ```
-
-## Updating
-
-- Content: edit `index.html`.
-- Repo snapshot: `GITHUB_TOKEN=$(gh auth token) ./scripts/update-repos.sh`, or run the *Refresh repo data* workflow.
